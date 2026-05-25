@@ -1,0 +1,14 @@
+.direnv/
+.envrc
+.nix-portable/
+result
+result-*
+out/
+tmp/
+*.qcow2
+*.img
+*.iso
+*.log
+*.swp
+__pycache__/
+.DS_Store

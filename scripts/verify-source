@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+shellcheck_targets=(
+  scripts/build-vm
+  scripts/dev-shell
+  scripts/nix
+  scripts/update-content
+  scripts/verify-fresh
+  scripts/verify-source
+)
+
+for target in "${shellcheck_targets[@]}"; do
+  bash -n "$target"
+done
+
+if rg -n "[c]hipvm|[C]hipVM|[C]HIPVM" . \
+  --glob '!research/upstream/**' \
+  --glob '!out/**' \
+  --glob '!.nix-portable/**'; then
+  echo "Unexpected legacy VM naming remains in v2 source." >&2
+  exit 1
+fi
+
+echo "v2 source checks passed"

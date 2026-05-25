@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+./scripts/nix flake update basics-content
+
+./scripts/nix flake metadata --json \
+  | jq -r '.locks.nodes["basics-content"].locked | "basics-content: \(.owner)/\(.repo)@\(.rev)"'
